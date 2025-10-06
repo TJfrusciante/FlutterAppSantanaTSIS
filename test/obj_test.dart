@@ -40,7 +40,7 @@ class Aluno extends Pessoa with Ano {
 class Professor extends Pessoa {
   String especialidade;
 
-  Professor(String nome, this.especialidade) : super(nome);
+  Professor(super.nome, this.especialidade);
 }
 
 class Disciplina {
