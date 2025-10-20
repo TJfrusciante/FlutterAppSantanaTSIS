@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Prática Flutter Semana 9 - Gabriel Santana',
+      title: 'Prática Flutter Semana 10 - Gabriel Santana',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.blue,
@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
           centerTitle: true,
         ),
       ),
-      home: const MyHomePage(title: 'Gabriel Santana - Semana 9'),
+      home: const MyHomePage(title: 'Gabriel Santana - Semana 10'),
       debugShowCheckedModeBanner: false,
     );
   }
@@ -288,7 +288,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 SizedBox(height: 10),
                 Text('Desenvolvido por: Gabriel Santana'),
                 SizedBox(height: 10),
-                Text('Semana 9 testes - Componentes e Navegação'),
+                Text('Semana 10 testes - Componentes'),
               ],
             ),
           ),

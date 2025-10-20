@@ -1,7 +1,64 @@
 import 'package:flutter/material.dart';
 
-class ComponentsPage extends StatelessWidget {
+class ComponentsPage extends StatefulWidget {
   const ComponentsPage({super.key});
+
+  @override
+  State<ComponentsPage> createState() => _ComponentsPageState();
+}
+
+class _ComponentsPageState extends State<ComponentsPage> {
+  // Variáveis de estado para os componentes interativos
+  bool _chk = false;
+  bool _sw = false;
+  String _radio = 'A';
+  double _slider = 40;
+  int _seg = 0;
+  String _txt = '';
+  String? _drop = 'A';
+  final TextEditingController _textController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _textController.addListener(() {
+      setState(() => _txt = _textController.text);
+    });
+  }
+
+  @override
+  void dispose() {
+    _textController.dispose();
+    super.dispose();
+  }
+
+  void _showAlert() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Alerta'),
+        content: const Text('Exemplo de AlertDialog.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Fechar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showSnackbar() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('Ação realizada com sucesso!'),
+        action: SnackBarAction(
+          label: 'Fechar',
+          onPressed: () {},
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -326,6 +383,267 @@ class ComponentsPage extends StatelessWidget {
                     ),
                   ),
                 ),
+              ),
+            ),
+            const SizedBox(height: 20),
+
+            // 8 - Botões
+            _buildSectionTitle('8 - Botões Interativos'),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: _showSnackbar,
+                  icon: const Icon(Icons.send),
+                  label: const Text('Elevated'),
+                ),
+                FilledButton.icon(
+                  onPressed: _showSnackbar,
+                  icon: const Icon(Icons.check_circle),
+                  label: const Text('Filled'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: _showSnackbar,
+                  icon: const Icon(Icons.share),
+                  label: const Text('Outlined'),
+                ),
+                TextButton(
+                  onPressed: _showSnackbar,
+                  child: const Text('Text Button'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // 9 - IconButton
+            _buildSectionTitle('9 - IconButton'),
+            Wrap(
+              spacing: 12,
+              children: [
+                IconButton(
+                  onPressed: _showSnackbar,
+                  icon: const Icon(Icons.thumb_up),
+                ),
+                IconButton(
+                  onPressed: _showSnackbar,
+                  icon: const Icon(Icons.favorite),
+                  color: Colors.red,
+                ),
+                IconButton(
+                  onPressed: _showSnackbar,
+                  icon: const Icon(Icons.download),
+                  tooltip: 'Baixar',
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // 10 - SegmentedButton
+            _buildSectionTitle('10 - SegmentedButton'),
+            SegmentedButton<int>(
+              segments: const [
+                ButtonSegment(
+                  value: 0,
+                  label: Text('A'),
+                  icon: Icon(Icons.looks_one),
+                ),
+                ButtonSegment(
+                  value: 1,
+                  label: Text('B'),
+                  icon: Icon(Icons.looks_two),
+                ),
+                ButtonSegment(
+                  value: 2,
+                  label: Text('C'),
+                  icon: Icon(Icons.looks_3),
+                ),
+              ],
+              selected: {_seg},
+              onSelectionChanged: (Set<int> newSelection) {
+                setState(() => _seg = newSelection.first);
+              },
+            ),
+            const SizedBox(height: 20),
+
+            // 11 - Badge
+            _buildSectionTitle('11 - Badge'),
+            Wrap(
+              spacing: 16,
+              children: [
+                Badge(
+                  label: const Text('3'),
+                  backgroundColor: Colors.blue,
+                  child: IconButton(
+                    onPressed: _showSnackbar,
+                    icon: const Icon(Icons.notifications),
+                  ),
+                ),
+                Badge(
+                  label: const Text('Novo'),
+                  child: ElevatedButton(
+                    onPressed: _showSnackbar,
+                    child: const Text('Produto'),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // 12 - AlertDialog
+            _buildSectionTitle('12 - AlertDialog'),
+            ElevatedButton(
+              onPressed: _showAlert,
+              child: const Text('Mostrar Alerta'),
+            ),
+            const SizedBox(height: 20),
+
+            // 13 - Checkbox
+            _buildSectionTitle('13 - Checkbox'),
+            Row(
+              children: [
+                Checkbox(
+                  value: _chk,
+                  onChanged: (v) => setState(() => _chk = v!),
+                ),
+                const Text('Aceito os termos e condições'),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // 14 - Chip
+            _buildSectionTitle('14 - Chip'),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                const Chip(label: Text('Simples')),
+                const Chip(
+                  avatar: CircleAvatar(child: Icon(Icons.person, size: 14)),
+                  label: Text('Avatar'),
+                ),
+                InputChip(
+                  label: const Text('Selecionável'),
+                  selected: _chk,
+                  onSelected: (v) => setState(() => _chk = v),
+                ),
+                const ChoiceChip(label: Text('Opção A'), selected: false),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // 15 - Menu e Dropdown
+            _buildSectionTitle('15 - Menu e Dropdown'),
+            Row(
+              children: [
+                PopupMenuButton<String>(
+                  onSelected: (value) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Item $value selecionado')),
+                    );
+                  },
+                  itemBuilder: (context) => const [
+                    PopupMenuItem(value: 'a', child: Text('Item 1')),
+                    PopupMenuItem(value: 'b', child: Text('Item 2')),
+                    PopupMenuItem(value: 'c', child: Text('Item 3')),
+                  ],
+                  child: ElevatedButton.icon(
+                    onPressed: () {},
+                    icon: const Icon(Icons.menu),
+                    label: const Text('PopupMenu'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                DropdownButton<String>(
+                  value: _drop,
+                  items: const [
+                    DropdownMenuItem(value: 'A', child: Text('Opção A')),
+                    DropdownMenuItem(value: 'B', child: Text('Opção B')),
+                    DropdownMenuItem(value: 'C', child: Text('Opção C')),
+                  ],
+                  onChanged: (v) => setState(() => _drop = v),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // 16 - Radio
+            _buildSectionTitle('16 - Radio Button'),
+            Row(
+              children: [
+                Radio<String>(
+                  value: 'A',
+                  groupValue: _radio,
+                  onChanged: (v) => setState(() => _radio = v!),
+                ),
+                const Text('A'),
+                const SizedBox(width: 12),
+                Radio<String>(
+                  value: 'B',
+                  groupValue: _radio,
+                  onChanged: (v) => setState(() => _radio = v!),
+                ),
+                const Text('B'),
+                const SizedBox(width: 12),
+                Radio<String>(
+                  value: 'C',
+                  groupValue: _radio,
+                  onChanged: (v) => setState(() => _radio = v!),
+                ),
+                const Text('C'),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // 17 - Slider
+            _buildSectionTitle('17 - Slider'),
+            Slider(
+              value: _slider,
+              min: 0,
+              max: 100,
+              divisions: 10,
+              label: _slider.round().toString(),
+              onChanged: (v) => setState(() => _slider = v),
+            ),
+            Text(
+              'Valor atual: ${_slider.round()}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 20),
+
+            // 18 - Switch
+            _buildSectionTitle('18 - Switch'),
+            Row(
+              children: [
+                Switch(value: _sw, onChanged: (v) => setState(() => _sw = v)),
+                Text(
+                  _sw ? 'Ligado' : 'Desligado',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: _sw ? Colors.green : Colors.grey,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // 19 - TextField
+            _buildSectionTitle('19 - TextField'),
+            TextField(
+              controller: _textController,
+              decoration: const InputDecoration(
+                labelText: 'Digite algo...',
+                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.edit),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Você digitou: $_txt',
+              style: TextStyle(
+                color: Colors.blue.shade800,
+                fontWeight: FontWeight.w500,
               ),
             ),
 
