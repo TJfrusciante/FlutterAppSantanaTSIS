@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'components.dart';
+import 'theme.dart'; // Importando o tema personalizado
 
 void main() {
   runApp(const MyApp());
@@ -11,21 +12,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Prática Flutter Semana 10 - Gabriel Santana',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-          primary: Colors.blue.shade800,
-        ),
-        useMaterial3: true,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.blue,
-          foregroundColor: Colors.white,
-          elevation: 4,
-          centerTitle: true,
-        ),
-      ),
-      home: const MyHomePage(title: 'Gabriel Santana - Semana 10'),
+      title: 'Prática Flutter Semana 11 - Gabriel Santana',
+      theme: MaterialTheme(
+        ThemeData.light().textTheme,
+      ).light(), // Usando o tema personalizado
+      home: const MyHomePage(title: 'Gabriel Santana - Semana 11'),
       debugShowCheckedModeBanner: false,
     );
   }
@@ -65,9 +56,14 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(
+      context,
+    ).colorScheme; // Obtendo o ColorScheme do tema
+
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.blue.shade800,
+        backgroundColor: colorScheme.primary, // Usando a cor primária do tema
+        foregroundColor: colorScheme.onPrimary, // Cor do texto sobre a primária
         title: Text(widget.title),
       ),
       drawer: Drawer(
@@ -78,7 +74,7 @@ class _MyHomePageState extends State<MyHomePage> {
               DrawerHeader(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [Colors.blue.shade700, Colors.blue.shade900],
+                    colors: [colorScheme.primary, colorScheme.primaryContainer],
                   ),
                 ),
                 child: Align(
@@ -90,23 +86,26 @@ class _MyHomePageState extends State<MyHomePage> {
                       Text(
                         'Menu de Navegação',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: colorScheme.onPrimary,
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'feitoopor Gabriel Santana',
-                        style: TextStyle(color: Colors.white70, fontSize: 12),
+                        'feito por Gabriel Santana',
+                        style: TextStyle(
+                          color: colorScheme.onPrimary.withOpacity(0.7),
+                          fontSize: 12,
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
               ListTile(
-                leading: Icon(Icons.home, color: Colors.blue.shade700),
-                title: const Text(
+                leading: Icon(Icons.home, color: colorScheme.primary),
+                title: Text(
                   'Página Inicial',
                   style: TextStyle(fontWeight: FontWeight.w500),
                 ),
@@ -115,8 +114,8 @@ class _MyHomePageState extends State<MyHomePage> {
                 },
               ),
               ListTile(
-                leading: Icon(Icons.widgets, color: Colors.blue.shade700),
-                title: const Text(
+                leading: Icon(Icons.widgets, color: colorScheme.primary),
+                title: Text(
                   'Exemplos de componentes Flutter',
                   style: TextStyle(fontWeight: FontWeight.w500),
                 ),
@@ -130,8 +129,8 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
               const Divider(),
               ListTile(
-                leading: Icon(Icons.info, color: Colors.grey.shade600),
-                title: const Text('Sobre'),
+                leading: Icon(Icons.info, color: colorScheme.onSurfaceVariant),
+                title: Text('Sobre'),
                 onTap: () {
                   Navigator.pop(context);
                   _showAboutDialog(context);
@@ -150,7 +149,7 @@ class _MyHomePageState extends State<MyHomePage> {
               // Card informativo
               Card(
                 elevation: 4,
-                color: Colors.blue.shade50,
+                color: colorScheme.primaryContainer, // Usando primaryContainer
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
@@ -158,7 +157,7 @@ class _MyHomePageState extends State<MyHomePage> {
                       Icon(
                         Icons.touch_app,
                         size: 50,
-                        color: Colors.blue.shade700,
+                        color: colorScheme.onPrimaryContainer,
                       ),
                       const SizedBox(height: 10),
                       Text(
@@ -166,14 +165,18 @@ class _MyHomePageState extends State<MyHomePage> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Colors.blue.shade800,
+                          color: colorScheme.onPrimaryContainer,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         'Use os botões para modificar o valor do contador',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.blue.shade600),
+                        style: TextStyle(
+                          color: colorScheme.onPrimaryContainer.withOpacity(
+                            0.8,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -183,24 +186,27 @@ class _MyHomePageState extends State<MyHomePage> {
               const SizedBox(height: 30),
 
               // Contador
-              const Text(
+              Text(
                 'Contagem atual:',
-                style: TextStyle(fontSize: 16, color: Colors.grey),
+                style: TextStyle(
+                  fontSize: 16,
+                  color: colorScheme.onSurfaceVariant,
+                ),
               ),
               const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: Colors.blue.shade100,
+                  color: colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.blue.shade300, width: 2),
+                  border: Border.all(color: colorScheme.outline, width: 2),
                 ),
                 child: Text(
                   '$_counter',
                   style: TextStyle(
                     fontSize: 48,
                     fontWeight: FontWeight.bold,
-                    color: Colors.blue.shade800,
+                    color: colorScheme.primary,
                   ),
                 ),
               ),
@@ -213,8 +219,8 @@ class _MyHomePageState extends State<MyHomePage> {
                   ElevatedButton(
                     onPressed: _decrementCounter,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red.shade400,
-                      foregroundColor: Colors.white,
+                      backgroundColor: colorScheme.error,
+                      foregroundColor: colorScheme.onError,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 20,
                         vertical: 12,
@@ -233,8 +239,8 @@ class _MyHomePageState extends State<MyHomePage> {
                   ElevatedButton(
                     onPressed: _incrementCounter,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green.shade500,
-                      foregroundColor: Colors.white,
+                      backgroundColor: colorScheme.tertiary,
+                      foregroundColor: colorScheme.onTertiary,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 20,
                         vertical: 12,
@@ -255,8 +261,8 @@ class _MyHomePageState extends State<MyHomePage> {
               OutlinedButton(
                 onPressed: _counter > 0 ? _resetCounter : null,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.blue.shade700,
-                  side: BorderSide(color: Colors.blue.shade400),
+                  foregroundColor: colorScheme.primary,
+                  side: BorderSide(color: colorScheme.outline),
                 ),
                 child: const Text('Zerar Contador'),
               ),
@@ -266,29 +272,42 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
-        backgroundColor: Colors.blue.shade600,
-        foregroundColor: Colors.white,
+        backgroundColor: colorScheme.primary,
+        foregroundColor: colorScheme.onPrimary,
         child: const Icon(Icons.add),
       ),
     );
   }
 
   void _showAboutDialog(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Sobre o App'),
-          content: const SingleChildScrollView(
+          backgroundColor: colorScheme.surface,
+          title: Text(
+            'Sobre o App',
+            style: TextStyle(color: colorScheme.onSurface),
+          ),
+          content: SingleChildScrollView(
             child: ListBody(
               children: [
                 Text(
-                  'Prática de Desenvolvimento Flutter, colocand componentes interativos flutter',
+                  'Prática de Desenvolvimento Flutter, colocando componentes interativos flutter',
+                  style: TextStyle(color: colorScheme.onSurface),
                 ),
-                SizedBox(height: 10),
-                Text('Desenvolvido por: Gabriel Santana'),
-                SizedBox(height: 10),
-                Text('Semana 10 testes - Componentes'),
+                const SizedBox(height: 10),
+                Text(
+                  'Desenvolvido por: Gabriel Santana',
+                  style: TextStyle(color: colorScheme.onSurface),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Semana 11 Temas',
+                  style: TextStyle(color: colorScheme.onSurface),
+                ),
               ],
             ),
           ),
@@ -297,7 +316,10 @@ class _MyHomePageState extends State<MyHomePage> {
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: const Text('Fechar'),
+              child: Text(
+                'Fechar',
+                style: TextStyle(color: colorScheme.primary),
+              ),
             ),
           ],
         );
