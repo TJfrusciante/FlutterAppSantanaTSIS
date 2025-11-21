@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'components.dart';
+import 'students_page.dart'; // Importando a página de estudantes
 import 'theme.dart'; // Importando o tema personalizado
 
 void main() {
@@ -12,11 +13,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Prática Flutter Semana 11 - Gabriel Santana',
+      title: 'Prática Flutter Semana 12 - Gabriel Santana',
       theme: MaterialTheme(
         ThemeData.light().textTheme,
       ).light(), // Usando o tema personalizado
-      home: const MyHomePage(title: 'Gabriel Santana - Semana 11'),
+      home: const MyHomePage(title: 'Gabriel Santana - Semana 12'),
       debugShowCheckedModeBanner: false,
     );
   }
@@ -124,6 +125,20 @@ class _MyHomePageState extends State<MyHomePage> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => const ComponentsPage()),
+                  );
+                },
+              ),
+              ListTile(
+                leading: Icon(Icons.school, color: colorScheme.primary),
+                title: Text(
+                  'Tabela de Estudantes',
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                ),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const StudentsPage()),
                   );
                 },
               ),
@@ -305,7 +320,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Semana 11 Temas',
+                  'Semana 12 - Tabelas e Navegação',
                   style: TextStyle(color: colorScheme.onSurface),
                 ),
               ],
